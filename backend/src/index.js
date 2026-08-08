@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
-import Mongo from "./database/mongo.js";
-import { config } from "dotenv";
+import { Mongo } from "./database/mongo.js";
+import "dotenv/config";
 
 async function main() {
   const hostname = "localhost";
@@ -13,6 +13,8 @@ async function main() {
     mongoConnectionString: process.env.MONGO_CS,
     mongoDbName: process.env.MONGO_DB_NAME,
   });
+
+  console.log(mongoConnection);
 
   app.use(express.json());
   app.use(cors());
